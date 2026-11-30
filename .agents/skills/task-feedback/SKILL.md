@@ -1,0 +1,22 @@
+---
+name: task-feedback
+description: Retrieve stored tasks, record or analyze execution feedback, and revise a task from reported results.
+---
+
+# Task feedback and history
+
+Match an ID directly, or search the [index](../../../tasks/index.md) and preserved requests by topic. Resolve multiple plausible matches with the user before writing. Use `python3 scripts/task_store.py` from the architect root. Read the relevant section of [storage](../../../references/task-storage.md) for command options, feedback fields or recovery.
+
+**Retrieve or compare.** Use `list` for filters and `show ID --revision N` for a historical prompt. Answer from the requested files. Distinguish task-wide ratings from ratings of a particular revision, and a task with no feedback from a latest revision with no attributed feedback.
+
+**Record a report.** Accept the user's natural language. Preserve successes, problems, comments and proposed improvements. Attribute reported behavior to its source. Record separately supplied prompt and implementation ratings together in one event. Keep unspecified scores, executed revision and additional iterations unknown. Preserve the distinction between the selected workflow and the one the implementer actually used. Capture available execution context and results in the optional fields documented in storage, including an explicit zero, false or inapplicable value when reported. Compare the request and executed prompt before attributing a cause. The storage reference defines categories for specification, implementation, missing context, ambiguity, verification, tooling, workflow overhead, success and unknown, with evidence and certainty for each. Record corrections as new entries that identify the earlier report.
+
+Append sanitized feedback with `feedback ID --file JSON_FILE`, verify the new entry and report its ID, task, revision and each attributed rating where known. A status-only update uses `update ID --status STATUS`. A complaint authorizes recording the report. A request to revise also authorizes the next action.
+
+**Revise from feedback.** Read the original request, executed/base prompt, latest revision and relevant feedback. Resolve the executed version if differences matter to the requested change. Pass supported improvements, base revision and feedback IDs to [refinement](../task-refinement/SKILL.md), which saves and returns the revised prompt. Preserve intervening decisions or surface conflicts.
+
+**Analyze recurring outcomes.** For cohort statistics, model/workflow comparisons or regression-case selection, use [task-analytics](../task-analytics/SKILL.md). Compare independent incidents, including successes and counterexamples. Look for recurring omissions, excessive prescription, unnecessary complexity, verification gaps and implementation failures. Compare like executions by workflow, repository state, model, effort and tools when known. Keep missing provenance visible. A repeated report or correction about one run is one incident. For each recommendation, identify its owner (project rule, skill, reference, template, eval or downstream configuration), task/revision/feedback IDs, observed pattern, proposed change, expected benefit, regression risk or added effort, and a case to test it. Use [evaluation guidance](../../../references/agent-evaluation.md) when comparing outcomes. Sparse evidence can warrant collecting more observations. Obtain approval for proposed shared edits. History informs project maintenance and does not train the model.
+
+When a human report identifies a saved execution, include its `execution_id` and exact revision in the feedback event. Keep an explicit acceptance decision and the user's stated satisfaction in separate fields. Use [task-judge](../task-judge/SKILL.md) when asked to assess the implementation independently, compare specific implementation attempts or reevaluate an execution. For analysis across tasks, join its [calibration output](../../../references/judge-storage.md#comparison-and-calibration) with existing feedback by task, run and feedback ID. Include legacy unlinked feedback separately and state how many attempts have comparable evidence.
+
+During a judge interview, the judge completes the feedback write internally and returns its verified event ID. Continue an interrupted interview through the same implementation-chat link. Use standalone feedback for a later independent report.

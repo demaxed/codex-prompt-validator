@@ -1,0 +1,14 @@
+# Evaluating task preparation and execution
+
+For a post-execution review, use the [versioned execution rubric](judge-rubric.md) and the [run, evidence and calibration commands](judge-storage.md). The pre-execution handoff rubric in the case bank measures a different outcome.
+
+Use this when comparing revisions, models or workflows. Capture the raw request, configuration revision, selected skill and the evidence the architect could see. Decide in advance which observable outcome would make the handoff adequate. Keep input fixtures local and sanitized.
+
+1. Check the actual route, outcome and side effects. A simple fix should yield a short usable handoff and a matching storage receipt. A review-only request should yield findings and preserve the record. A correctly identified blocker can be the successful outcome.
+2. For a paired comparison, use identical requests, equivalent clean target states and separate temporary stores. Hold model, effort, tools and repository instructions fixed when testing one workflow change. Record variations or missing provenance. Give the assessor the request and artifacts with variant labels hidden where practical.
+3. Compare evidence for each case. A CLI read-back tests persistence. A human assessment can establish whether a prompt preserved a constraint. Downstream code quality requires actual implementations, comparable checks, review findings and acceptance evidence. Record corrections and total effort through acceptance when available. Repeat noisy cases before attributing a difference to a model.
+4. Separate what happened from why. If a handoff already required a retry check and the patch omitted it, inspect the check and diff before blaming the specification. Multiple supported causes and uncertain causes can coexist. Attribute an improvement to the owner able to change it and give a counterexample that would expose added overhead.
+
+A small selected sample can motivate an experiment. It cannot establish a general model ranking. Report text dry runs, deterministic checks and downstream trials separately. Use the [case bank](../evals/cases.md) for inputs and review criteria.
+
+Official examples motivate checking runs, artifacts, efficiency and owner-specific changes. The community source discusses evaluating the layer that owns a behavior. These local questions and examples adapt ideas from Florian Bruniaux’s *Claude Code Ultimate Guide* for Codex task handoffs. This reference is available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [oai-eval](https://developers.openai.com/blog/eval-skills) · [oai-maintenance](https://developers.openai.com/blog/skills-agents-sdk) · [oai-iteration](https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex) · [guide-eval](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/3fd3e805ffca92a5e69813daf46912a645cd549b/guide/roles/agent-evaluation.md)

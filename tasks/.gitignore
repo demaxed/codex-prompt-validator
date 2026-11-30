@@ -1,0 +1,3 @@
+.write-lock/
+.tmp-*
+**/.tmp-*

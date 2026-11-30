@@ -1,0 +1,160 @@
+# Fields shared by records in a group apply to every member. Paths under local are project-relative.
+# A record-level date, status or limitation overrides the shared value. Record a failed later
+# attempt under last_attempt with its date and reason, retaining the last reviewed pin and date.
+# For repository sources the canonical document URL is repository/blob/main/path.
+# A permalink identifies the exact reviewed bytes. Review status describes the source, not a test result.
+reviewed_on: 2026-11-24
+official:
+  publisher: OpenAI
+  type: official
+  review_status: reviewed
+  version: unversioned web documentation
+  license: not verified
+  sources:
+    - id: "oai-model"
+      title: "Using GPT-6.2"
+      url: "https://developers.openai.com/api/docs/guides/latest-model"
+      local: ["references/prompting-principles.md",".agents/skills/task-judge/SKILL.md","README.md"]
+      limitation: "Moving latest-model alias. Prompting examples cover Astra and Sol."
+    - id: "oai-astra"
+      title: "Rethinking skills and prompts for GPT-6 Astra"
+      url: "https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra"
+      local: ["references/prompting-principles.md"]
+      limitation: "Author guidance. Test its effect with each model used."
+    - id: "oai-eval"
+      title: "Testing Agent Skills Systematically with Evals"
+      url: "https://developers.openai.com/blog/eval-skills"
+      local: ["references/agent-evaluation.md","references/prompting-principles.md","references/judge-rubric.md"]
+      limitation: "Methodology. No results for this project."
+    - id: "oai-maintenance"
+      title: "Using skills to accelerate OSS maintenance"
+      url: "https://developers.openai.com/blog/skills-agents-sdk"
+      local: ["references/agent-evaluation.md"]
+      limitation: "Case study of OSS maintenance."
+    - id: "oai-iteration"
+      title: "Iterating Development Workflows with Codex"
+      url: "https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex"
+      local: ["references/agent-evaluation.md","references/development-workflows.md"]
+      limitation: "Worked example. Its harness and approval gates are specific to that workflow."
+    - id: "oai-codex"
+      title: "Codex documentation entry point"
+      url: "https://developers.openai.com/codex/"
+      local: ["README.md"]
+      limitation: "Redirected to https://learn.chatgpt.com/docs on review. Use specific instruction and skills pages for behavior."
+    - id: "oai-evaluation-practices"
+      title: "Evaluation best practices"
+      url: "https://developers.openai.com/api/docs/guides/evaluation-best-practices"
+      local: ["references/judge-rubric.md","evals/cases.md"]
+      limitation: "Guidance on human calibration, pairwise checks and position/verbosity bias. The local rubric requires its own trials."
+    - id: "oai-graders"
+      title: "Graders"
+      url: "https://developers.openai.com/api/docs/guides/graders"
+      local: ["references/judge-rubric.md"]
+      limitation: "Model-grader and reference-answer design. The local implementation uses Codex and its own unknown value."
+    - id: "oai-app-server"
+      title: "Codex App Server"
+      url: "https://developers.openai.com/codex/app-server"
+      local: ["README.md","references/judge-storage.md","scripts/judge_import.py"]
+      limitation: "Redirects to https://learn.chatgpt.com/docs/app-server. History availability and pagination depend on local binary and backing store."
+    - id: "oai-chat-deep-links"
+      title: "Commands and deep links"
+      url: "https://learn.chatgpt.com/docs/reference/commands#deep-links"
+      local: ["README.md","references/judge-storage.md"]
+      limitation: "Describes local chat links and platform shortcuts. Reading a chat requires access to its host."
+    - id: "oai-skills"
+      title: "Build skills"
+      url: "https://learn.chatgpt.com/docs/build-skills"
+      local: ["references/context-engineering.md","references/prompting-principles.md"]
+      limitation: "Includes project skill layout and explicit invocation policy."
+    - id: "oai-instructions"
+      title: "Custom instructions with AGENTS.md"
+      url: "https://learn.chatgpt.com/docs/agent-configuration/agents-md"
+      local: ["references/context-engineering.md","references/prompting-principles.md"]
+      limitation: "Describes discovery from project root to working directory. Local client behavior needs a runtime observation."
+guide:
+  publisher: Florian Bruniaux
+  type: community
+  review_status: reviewed
+  repository: https://github.com/FlorianBruniaux/claude-code-ultimate-guide
+  commit: 3fd3e805ffca92a5e69813daf46912a645cd549b
+  license: CC BY-SA 4.0 for guide text. The README identifies reusable templates as CC0 1.0. No templates were reused.
+  license_url: https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/3fd3e805ffca92a5e69813daf46912a645cd549b/LICENSE
+  scope_notice: https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/3fd3e805ffca92a5e69813daf46912a645cd549b/README.md#license
+  sources:
+    - id: "guide-spec-audit"
+      title: "Spec completeness audit for coding agents"
+      path: "tools/spec-completeness-audit.md"
+      permalink: "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/3fd3e805ffca92a5e69813daf46912a645cd549b/tools/spec-completeness-audit.md"
+      local: ["references/specification-completeness.md"]
+      limitation: "Audit names Hamidreza Saghir as the source of its five layers."
+    - id: "guide-context-audit"
+      title: "Audit your context engineering setup"
+      path: "tools/context-audit-prompt.md"
+      permalink: "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/3fd3e805ffca92a5e69813daf46912a645cd549b/tools/context-audit-prompt.md"
+      local: ["references/context-engineering.md"]
+      limitation: "Claude-specific measurements and numeric thresholds excluded."
+    - id: "guide-context"
+      title: "Context engineering"
+      path: "guide/core/context-engineering.md"
+      permalink: "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/3fd3e805ffca92a5e69813daf46912a645cd549b/guide/core/context-engineering.md"
+      local: ["references/context-engineering.md"]
+      limitation: "Consulted for selective loading and drift. Claude configuration details excluded."
+    - id: "guide-eval"
+      title: "Agent evaluation"
+      path: "guide/roles/agent-evaluation.md"
+      permalink: "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/3fd3e805ffca92a5e69813daf46912a645cd549b/guide/roles/agent-evaluation.md"
+      local: ["references/agent-evaluation.md"]
+      limitation: "Comparison methodology. No benchmark of this project."
+    - id: "guide-spec-first"
+      title: "Spec-first development with Claude"
+      path: "guide/workflows/spec-first.md"
+      permalink: "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/3fd3e805ffca92a5e69813daf46912a645cd549b/guide/workflows/spec-first.md"
+      local: ["references/development-workflows.md"]
+      limitation: "Consulted for persistent contracts. Tool setup and productivity claims excluded."
+    - id: "guide-loops"
+      title: "Loop & graph engineering"
+      path: "guide/core/loop-graph-engineering.md"
+      permalink: "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/3fd3e805ffca92a5e69813daf46912a645cd549b/guide/core/loop-graph-engineering.md"
+      local: ["references/development-workflows.md"]
+      limitation: "Consulted for feedback and stopping evidence. No execution graph required here."
+    - id: "guide-review"
+      title: "Reviewable agent changes"
+      path: "guide/workflows/reviewable-agent-changes.md"
+      permalink: "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/3fd3e805ffca92a5e69813daf46912a645cd549b/guide/workflows/reviewable-agent-changes.md"
+      local: ["references/development-workflows.md"]
+      limitation: "Rationale is a review claim. Per-hunk tooling and quality uplift are unverified here."
+related:
+  publisher: Florian Bruniaux
+  type: community
+  review_status: README and license inspected. Runtime untested.
+  sources:
+    - id: "ctxharness"
+      title: "ctxharness"
+      path: "README.md"
+      url: "https://github.com/FlorianBruniaux/ctxharness"
+      commit: "a07620843b9f8070375c1bb0a399288a1c03277c"
+      permalink: "https://github.com/FlorianBruniaux/ctxharness/blob/a07620843b9f8070375c1bb0a399288a1c03277c/README.md"
+      license: "MIT"
+      license_url: "https://github.com/FlorianBruniaux/ctxharness/blob/a07620843b9f8070375c1bb0a399288a1c03277c/LICENSE"
+      local: ["README.md"]
+      limitation: "Deterministic instruction drift and configuration checks. Candidate for a separately requested trial if recurrent drift outgrows local checks."
+    - id: "claude-code-plugins"
+      title: "claude-code-plugins"
+      path: "README.md"
+      url: "https://github.com/FlorianBruniaux/claude-code-plugins"
+      commit: "214a0aa171f69efa2829d61dea0624ab3d88738d"
+      permalink: "https://github.com/FlorianBruniaux/claude-code-plugins/blob/214a0aa171f69efa2829d61dea0624ab3d88738d/README.md"
+      license: "MIT"
+      license_url: "https://github.com/FlorianBruniaux/claude-code-plugins/blob/214a0aa171f69efa2829d61dea0624ab3d88738d/LICENSE"
+      local: ["README.md"]
+      limitation: "Claude-specific plugins and hooks. No current integration need."
+    - id: "agentsec-triage"
+      title: "agentsec-triage"
+      path: "README.md"
+      url: "https://github.com/FlorianBruniaux/agentsec-triage"
+      commit: "f7496a9e057cf0722f486b859a733fa04e61e15e"
+      permalink: "https://github.com/FlorianBruniaux/agentsec-triage/blob/f7496a9e057cf0722f486b859a733fa04e61e15e/README.md"
+      license: "MIT for project-owned code and original docs. See LICENSE-DATA.md for separate data restrictions."
+      license_url: "https://github.com/FlorianBruniaux/agentsec-triage/blob/f7496a9e057cf0722f486b859a733fa04e61e15e/LICENSE"
+      local: ["README.md"]
+      limitation: "Offline coverage-aware supply-chain triage. A different purpose from task preparation."

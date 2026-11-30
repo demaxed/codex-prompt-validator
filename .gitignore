@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+/tasks/TASK-*/
+/tasks/index.md
+/.agents/skills/moira-*/
+/skills.lock.toml
